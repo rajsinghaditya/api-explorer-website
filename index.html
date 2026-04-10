@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public API Playground</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1>Public API Playground</h1>
+            <p>Explore different APIs in one unified, interactive interface.</p>
+        </header>
+
+        <div class="grid">
+            <!-- Card 1: Dog Finder -->
+            <section class="card" id="dog-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-dog"></i> Dog Finder</h2>
+                    <span class="badge">GET /image/random</span>
+                </div>
+                <div class="card-body">
+                    <div class="media-container" id="dog-media">
+                        <div class="placeholder"><i class="fa-solid fa-image"></i></div>
+                    </div>
+                    <div class="info-group">
+                        <span class="label">Breed:</span>
+                        <span class="value" id="dog-breed">Unknown</span>
+                    </div>
+                    <div class="status-message" id="dog-status"></div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn primary-btn" id="btn-get-dog">Get Dog</button>
+                    <button class="btn secondary-btn" id="btn-copy-dog" disabled><i class="fa-solid fa-copy"></i> Copy URL</button>
+                </div>
+            </section>
+
+            <!-- Card 2: Joke Generator -->
+            <section class="card" id="joke-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-masks-theater"></i> Joke Generator</h2>
+                    <span class="badge">GET /random_joke</span>
+                </div>
+                <div class="card-body">
+                    <div class="joke-container">
+                        <div class="joke-setup" id="joke-setup">Ready for a laugh?</div>
+                        <div class="joke-punchline hidden" id="joke-punchline">Click the button below!</div>
+                    </div>
+                    <div class="status-message" id="joke-status"></div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn primary-btn" id="btn-get-joke">Get Joke</button>
+                    <button class="btn secondary-btn" id="btn-reveal-joke" disabled>Reveal Punchline</button>
+                </div>
+            </section>
+
+            <!-- Card 3: Random User Profile -->
+            <section class="card" id="user-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-user-astronaut"></i> Random User</h2>
+                    <span class="badge">GET /api/</span>
+                </div>
+                <div class="card-body">
+                    <div class="user-profile hidden" id="user-profile">
+                        <img src="" alt="User Profile" class="avatar" id="user-avatar">
+                        <h3 id="user-name">Name</h3>
+                        <div class="user-details">
+                            <p><i class="fa-solid fa-envelope"></i> <span id="user-email">email@example.com</span></p>
+                            <p><i class="fa-solid fa-location-dot"></i> <span id="user-country">Country</span></p>
+                            <p><i class="fa-solid fa-phone"></i> <span id="user-phone">Phone Number</span></p>
+                            <p><i class="fa-solid fa-cake-candles"></i> <span id="user-age">Age</span> yrs old</p>
+                        </div>
+                    </div>
+                    <div class="placeholder" id="user-placeholder">
+                        <i class="fa-solid fa-id-card"></i>
+                    </div>
+                    <div class="status-message" id="user-status"></div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn primary-btn" id="btn-get-user">Get User</button>
+                </div>
+            </section>
+
+            <!-- Card 4: JSONPlaceholder Data -->
+            <section class="card" id="json-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-file-code"></i> Random Post</h2>
+                    <span class="badge">GET /posts</span>
+                </div>
+                <div class="card-body">
+                    <div class="post-container hidden" id="post-container">
+                        <h3 class="post-title" id="post-title">Title</h3>
+                        <p class="post-body" id="post-body">Body content goes here...</p>
+                        <div class="post-meta">
+                            <span>Post ID: <strong id="post-id">#0</strong></span>
+                            <span>User ID: <strong id="post-user-id">#0</strong></span>
+                        </div>
+                    </div>
+                    <div class="placeholder" id="post-placeholder">
+                        <i class="fa-solid fa-keyboard"></i>
+                    </div>
+                    <div class="status-message" id="post-status"></div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn primary-btn" id="btn-get-post">Get Random Post</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
